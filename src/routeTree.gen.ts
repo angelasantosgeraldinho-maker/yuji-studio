@@ -14,7 +14,9 @@ import { Route as CamisetasRouteImport } from './routes/camisetas'
 import { Route as CuidadosRouteImport } from './routes/cuidados'
 import { Route as OrcamentoRouteImport } from './routes/orcamento'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as ApiPublicCamisetasRouteImport } from './routes/api/public/camisetas'
 import { Route as ApiPublicOrcamentoRouteImport } from './routes/api/public/orcamento'
 
@@ -43,9 +45,19 @@ const PortfolioRoute = PortfolioRouteImport.update({
   path: '/portfolio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicCamisetasRoute = ApiPublicCamisetasRouteImport.update({
@@ -65,7 +77,9 @@ export interface FileRoutesByFullPath {
   '/cuidados': typeof CuidadosRoute
   '/orcamento': typeof OrcamentoRoute
   '/portfolio': typeof PortfolioRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
   '/api/public/camisetas': typeof ApiPublicCamisetasRoute
   '/api/public/orcamento': typeof ApiPublicOrcamentoRoute
 }
@@ -75,7 +89,9 @@ export interface FileRoutesByTo {
   '/cuidados': typeof CuidadosRoute
   '/orcamento': typeof OrcamentoRoute
   '/portfolio': typeof PortfolioRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
   '/api/public/camisetas': typeof ApiPublicCamisetasRoute
   '/api/public/orcamento': typeof ApiPublicOrcamentoRoute
 }
@@ -86,7 +102,9 @@ export interface FileRoutesById {
   '/cuidados': typeof CuidadosRoute
   '/orcamento': typeof OrcamentoRoute
   '/portfolio': typeof PortfolioRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/termos': typeof TermosRoute
   '/api/public/camisetas': typeof ApiPublicCamisetasRoute
   '/api/public/orcamento': typeof ApiPublicOrcamentoRoute
 }
@@ -98,7 +116,9 @@ export interface FileRouteTypes {
     | '/cuidados'
     | '/orcamento'
     | '/portfolio'
+    | '/privacidade'
     | '/sobre'
+    | '/termos'
     | '/api/public/camisetas'
     | '/api/public/orcamento'
   fileRoutesByTo: FileRoutesByTo
@@ -108,7 +128,9 @@ export interface FileRouteTypes {
     | '/cuidados'
     | '/orcamento'
     | '/portfolio'
+    | '/privacidade'
     | '/sobre'
+    | '/termos'
     | '/api/public/camisetas'
     | '/api/public/orcamento'
   id:
@@ -118,7 +140,9 @@ export interface FileRouteTypes {
     | '/cuidados'
     | '/orcamento'
     | '/portfolio'
+    | '/privacidade'
     | '/sobre'
+    | '/termos'
     | '/api/public/camisetas'
     | '/api/public/orcamento'
   fileRoutesById: FileRoutesById
@@ -129,7 +153,9 @@ export interface RootRouteChildren {
   CuidadosRoute: typeof CuidadosRoute
   OrcamentoRoute: typeof OrcamentoRoute
   PortfolioRoute: typeof PortfolioRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   SobreRoute: typeof SobreRoute
+  TermosRoute: typeof TermosRoute
   ApiPublicCamisetasRoute: typeof ApiPublicCamisetasRoute
   ApiPublicOrcamentoRoute: typeof ApiPublicOrcamentoRoute
 }
@@ -171,11 +197,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortfolioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sobre': {
       id: '/sobre'
       path: '/sobre'
       fullPath: '/sobre'
       preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/camisetas': {
@@ -201,7 +241,9 @@ const rootRouteChildren: RootRouteChildren = {
   CuidadosRoute: CuidadosRoute,
   OrcamentoRoute: OrcamentoRoute,
   PortfolioRoute: PortfolioRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   SobreRoute: SobreRoute,
+  TermosRoute: TermosRoute,
   ApiPublicCamisetasRoute: ApiPublicCamisetasRoute,
   ApiPublicOrcamentoRoute: ApiPublicOrcamentoRoute,
 }
