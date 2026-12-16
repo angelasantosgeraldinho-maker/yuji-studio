@@ -1,102 +1,72 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
-  HeadContent,
-  Scripts,
-  type ErrorComponentProps,
-} from "@tanstack/react-router";
+import { Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts, type ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { consentDefaults } from "@/lib/consent-defaults";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { CookieConsent } from "@/components/cookie-consent";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { Toaster } from "@/components/ui/sonner";
+
+function CookieSettingsLink() {
+  return <button type="button" className="mt-6 text-xs text-muted-foreground underline underline-offset-4" onClick={() => window.dispatchEvent(new Event("yuji:cookie-settings"))}>Configurações de cookies</button>;
+}
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
+    <main className="grid min-h-screen place-items-center bg-background px-4">
+      <div className="max-w-xl text-center">
+        <p className="eyebrow justify-center">Erro 404</p>
+        <h1 className="mt-5 font-display text-7xl">Fora do traço.</h1>
+        <p className="mt-4 text-sm leading-7 text-muted-foreground">A página que você procura não existe ou mudou de endereço.</p>
+        <Link to="/" className="button-primary mt-7">Voltar ao início</Link>
+        <br /><CookieSettingsLink />
       </div>
-    </div>
+    </main>
   );
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+  useEffect(() => { reportLovableError(error, { boundary: "tanstack_root_error_component" }); }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
+    <main className="grid min-h-screen place-items-center bg-background px-4">
+      <div className="max-w-lg text-center">
+        <p className="eyebrow justify-center">Algo saiu do traço</p>
+        <h1 className="mt-5 font-display text-5xl">Esta página não carregou.</h1>
+        <p className="mt-4 text-sm leading-7 text-muted-foreground">Tente novamente ou volte ao início.</p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <button onClick={() => { router.invalidate(); reset(); }} className="button-primary">Tentar novamente</button>
+          <a href="/" className="button-outline">Voltar ao início</a>
         </div>
+        <CookieSettingsLink />
       </div>
-    </div>
+    </main>
   );
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:site_name", content: "Yuji Studio Tattoo" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,ital,wght@6..96,400..700;1,6..96,400..700&family=Caveat:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" },
     ],
+    scripts: [{ children: consentDefaults, defer: true }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -106,12 +76,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
+    <html lang="pt-BR">
+      <head><HeadContent /></head>
       <body>
         {children}
+        <CookieConsent />
+        <Toaster />
         <Scripts />
       </body>
     </html>
@@ -120,11 +90,14 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div data-site-content>
+        <SiteHeader />
+        <main><Outlet /></main>
+        <SiteFooter />
+        <WhatsAppFloat />
+      </div>
     </QueryClientProvider>
   );
 }
